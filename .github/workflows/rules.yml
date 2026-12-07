@@ -54,8 +54,16 @@ jobs:
         curl -skm 10 https://raw.githubusercontent.com/Tunglies/TrackersList/main/all.txt >> trackers
         curl -skm 10 https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_all.txt >> trackers
         curl -skm 10 'https://newtrackon.com/api/stable?include_ipv4_only_trackers=1&include_ipv6_only_trackers=1' >> trackers
-        awk '!a[$0]++' trackers > trackers_all
-        sed -i '/^$/d' trackers_all
+        awk '!a[$0]++' trackers > tracker_all
+        sed -i '/^$/d' tracker_all
+        cp -fp tracker_all trackers_all
+        while read LINE;do
+        	DOMAIN=$(echo $LINE | sed -e 's#wss://##' -e 's#http://##' -e 's#https://##' -e 's#udp://##' -e 's#:.*##' -e 's#/.*##' | grep -vE '^\[')
+        	[ "$(echo $DOMAIN | sed 's/[0-9.]//g')" ] && {
+        		nslookup $DOMAIN
+        		[ "$?" != "0" ] && sed -i "/$DOMAIN/d" trackers_all
+        	}
+        done < tracker_all
         ./v2ipdat
         ./v2sitedat
         echo "自用规则文件" > body
