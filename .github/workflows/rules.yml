@@ -51,7 +51,6 @@ jobs:
     - name: 生成文件
       shell: bash {0}
       run: |
-        set -x
         curl -skm 10 https://trackerslist.com/all.txt > trackers
         curl -skm 10 https://raw.githubusercontent.com/Tunglies/TrackersList/main/all.txt >> trackers
         curl -skm 10 https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_all.txt >> trackers
@@ -61,13 +60,7 @@ jobs:
         cp -fp tracker_all trackers_all
         while read LINE;do
         	DOMAIN=$(echo $LINE | sed -e 's#wss://##' -e 's#http://##' -e 's#https://##' -e 's#udp://##' -e 's#:.*##' -e 's#/.*##' | grep -vE '^\[')
-        	if [ "$(echo $DOMAIN | sed 's/[0-9.]//g')" ];then
-        		echo "Testing $DOMAIN"
-        		if [ ! "$(timeout 2 getent hosts  $DOMAIN)" ];then
-              echo "1"
-              sed -i "/$DOMAIN/d" trackers_all
-            fi
-          fi
+        	[ "$(echo $DOMAIN | sed 's/[0-9.]//g')" ] && nslookup $DOMAIN | grep "server can't find" && sed -i "/$DOMAIN/d" trackers_all
         done < tracker_all
         ./v2ipdat
         ./v2sitedat
