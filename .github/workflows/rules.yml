@@ -65,7 +65,7 @@ jobs:
               echo "1"
               sed -i "/$DOMAIN/d" trackers_all
             fi
-        	}
+          fi
         done < tracker_all
         ./v2ipdat
         ./v2sitedat
