@@ -59,9 +59,9 @@ jobs:
         cp -fp tracker_all trackers_all
         while read LINE;do
         	DOMAIN=$(echo $LINE | sed -e 's#wss://##' -e 's#http://##' -e 's#https://##' -e 's#udp://##' -e 's#:.*##' -e 's#/.*##' | grep -vE '^\[')
-        	[ "$(echo $DOMAIN | sed 's/[0-9.]//g')" || true ] && {
+        	[ "$(echo $DOMAIN | sed 's/[0-9.]//g')" ] && {
         		echo "Testing $DOMAIN"
-        		[ ! "$(timeout 2 getent hosts  $DOMAIN)" ] && echo "1" && sed -i "#$DOMAIN#d" trackers_all
+        		[ ! "$(timeout 2 getent hosts  $DOMAIN || true)" ] && echo "1" && sed -i "#$DOMAIN#d" trackers_all
         	}
         done < tracker_all
         ./v2ipdat
