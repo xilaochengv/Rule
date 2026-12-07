@@ -62,7 +62,7 @@ jobs:
         	DOMAIN=$(echo $LINE | sed -e 's#wss://##' -e 's#http://##' -e 's#https://##' -e 's#udp://##' -e 's#:.*##' -e 's#/.*##' | grep -vE '^\[')
         	[ "$(echo $DOMAIN | sed 's/[0-9.]//g')" ] && {
             echo "Testing $DOMAIN"
-            nslookup $DOMAIN | grep "server can't find" #&& sed -i "/$DOMAIN/d" trackers_all
+            nslookup $DOMAIN | grep "server can't find" && sed -i "/$DOMAIN/d" trackers_all
           }
         done < tracker_all
         ./v2ipdat
