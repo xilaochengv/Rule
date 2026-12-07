@@ -57,15 +57,13 @@ jobs:
         awk '!a[$0]++' trackers > tracker_all
         sed -i '/^$/d' tracker_all
         cp -fp tracker_all trackers_all
-        echo "while read LINE;do
+        while read LINE;do
         	DOMAIN=$(echo $LINE | sed -e 's#wss://##' -e 's#http://##' -e 's#https://##' -e 's#udp://##' -e 's#:.*##' -e 's#/.*##' | grep -vE '^\[')
         	[ "$(echo $DOMAIN | sed 's/[0-9.]//g')" ] && {
         		nslookup $DOMAIN
-        		[ "$?" != "0" ] && sed -i "/$DOMAIN/d" trackers_all
+        		[ "$?" = "1" ] && sed -i "/$DOMAIN/d" trackers_all
         	}
-        done < tracker_all" > detection.sh
-        chmod +x detection.sh
-        ./detection.sh
+        done < tracker_all
         ./v2ipdat
         ./v2sitedat
         echo "自用规则文件" > body
