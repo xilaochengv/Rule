@@ -61,7 +61,7 @@ jobs:
         	DOMAIN=$(echo $LINE | sed -e 's#wss://##' -e 's#http://##' -e 's#https://##' -e 's#udp://##' -e 's#:.*##' -e 's#/.*##' | grep -vE '^\[')
         	[ "$(echo $DOMAIN | sed 's/[0-9.]//g')" ] && {
         		echo "Testing $DOMAIN"
-        		[ ! "$(timeout 2 getent hosts  $DOMAIN 2> /dev/null)" ] && echo "1" && sed -i "#$DOMAIN#d" trackers_all
+        		[ ! "$(timeout 2 getent hosts  $DOMAIN 2> /dev/null)" ] && echo "1" && sed -i "\#$DOMAIN\#d" trackers_all
         	}
         done < tracker_all
         ./v2ipdat
