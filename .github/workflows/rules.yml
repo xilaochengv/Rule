@@ -49,7 +49,9 @@ jobs:
         for rule in $rules;do curl -s https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/$rule > sites/$rule;done
         for rule in $(ls sites);do sed -i 's/#.*//;s/ //g;/regexp:/d' sites/$rule;echo -n "$(cat sites/$rule | grep '[^^$]')" > sites/$rule;done
     - name: 生成文件
+      shell: bash {0}
       run: |
+        set -x
         curl -skm 10 https://trackerslist.com/all.txt > trackers
         curl -skm 10 https://raw.githubusercontent.com/Tunglies/TrackersList/main/all.txt >> trackers
         curl -skm 10 https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_all.txt >> trackers
